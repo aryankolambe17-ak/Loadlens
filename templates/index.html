@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}LOADLENS — Mathematical Decision Support{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow"><span></span> Multi-industry intelligence platform</div>
+    <h1>Turn Complex Variables Into <em>Better Decisions.</em></h1>
+    <p>Explore mathematical relationships, simulate real-world conditions and optimise decisions using advanced multivariable analysis.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary btn-large" href="{{ url_for('dashboard.overview') }}">Explore platform <i data-lucide="arrow-right"></i></a>
+      <a class="btn btn-secondary btn-large" href="{{ url_for('main.industries') }}">Explore applications</a>
+    </div>
+    <div class="trust-row"><span><i data-lucide="shield-check"></i> Transparent mathematics</span><span><i data-lucide="database"></i> Reproducible analysis</span></div>
+  </div>
+  <div class="hero-visual" aria-label="Interactive mathematical surface preview">
+    <div class="visual-head"><span>LIVE MODEL</span><span class="status-dot">Ready</span></div>
+    <div id="hero-surface" class="surface-preview"></div>
+    <div class="metric-strip">
+      <div><span>Gradient norm</span><strong id="gradient-value">2.74</strong></div>
+      <div><span>Optimum</span><strong id="optimum-value">x* = 1.20</strong></div>
+      <div><span>Confidence</span><strong>Modelled</strong></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="section-heading">
+    <div><span class="kicker">Built for consequential decisions</span><h2>From raw variables to explainable outcomes.</h2></div>
+    <p>LOADLENS combines symbolic mathematics, numerical optimisation and practical domain models in one transparent workflow.</p>
+  </div>
+  <div class="feature-grid">
+    <article class="feature-card"><i data-lucide="function-square"></i><span>01</span><h3>Model relationships</h3><p>Define functions, parameters and constraints with safe symbolic parsing.</p></article>
+    <article class="feature-card"><i data-lucide="activity"></i><span>02</span><h3>Understand sensitivity</h3><p>Measure how changes in each variable affect your outcomes.</p></article>
+    <article class="feature-card"><i data-lucide="target"></i><span>03</span><h3>Optimise decisions</h3><p>Search bounded, constrained solutions using established numerical methods.</p></article>
+  </div>
+</section>
+
+<section class="section industry-band">
+  <div class="section-heading"><div><span class="kicker">Industry intelligence</span><h2>Purpose-built starting points.</h2></div><a class="text-link" href="{{ url_for('main.industries') }}">View all applications <i data-lucide="arrow-right"></i></a></div>
+  <div class="industry-grid">
+    <article><i data-lucide="home"></i><h3>Household resources</h3><p>Understand energy use and optimise operating schedules.</p><span class="badge badge-live">Functional</span></article>
+    <article><i data-lucide="store"></i><h3>Small business</h3><p>Explore pricing, capacity and profit relationships.</p><span class="badge badge-live">Functional</span></article>
+    <article><i data-lucide="factory"></i><h3>Manufacturing</h3><p>Plan production, material use and capacity constraints.</p><span class="badge badge-planned">Template</span></article>
+    <article><i data-lucide="truck"></i><h3>Logistics</h3><p>Model delivery cost and resource allocation.</p><span class="badge badge-planned">Template</span></article>
+  </div>
+</section>
+
+<section class="section method-section">
+  <div class="method-copy"><span class="kicker">The LOADLENS engine</span><h2>Mathematics you can inspect, not a black box.</h2><p>Every calculation preserves the original expression, assumptions, symbolic result and numerical output. You see the method, the evidence and the limitations.</p><a class="btn btn-secondary" href="{{ url_for('main.foundation') }}">Explore the foundation <i data-lucide="arrow-right"></i></a></div>
+  <div class="method-list">
+    <div><span>01</span><p><strong>Symbolic analysis</strong>Partial derivatives, gradients, Hessians and Jacobians.</p></div>
+    <div><span>02</span><p><strong>Numerical methods</strong>Constrained optimisation, integration and root finding.</p></div>
+    <div><span>03</span><p><strong>Decision evidence</strong>Sensitivity, uncertainty and scenario comparison.</p></div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<script src="{{ url_for('static', filename='js/home.js') }}"></script>
+{% endblock %}

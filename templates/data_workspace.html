@@ -1,0 +1,10 @@
+{% extends "workspace_base.html" %}
+{% block title %}Data Workspace — LOADLENS{% endblock %}
+{% block workspace %}
+<header class="workspace-header"><div><h1>Data workspace</h1><p>Upload CSV or Excel data and inspect missing values, invalid numeric entries and outliers.</p></div></header>
+<section class="panel"><form id="upload-form"><div class="form-group"><label for="dataset-file">Dataset file</label><input class="form-control" id="dataset-file" type="file" accept=".csv,.xlsx,.xls" required></div><button class="btn btn-primary" type="submit">Validate and preview</button></form></section>
+<div id="dataset-error" class="panel" hidden></div>
+<section class="panel"><h2>Dataset health</h2><div id="dataset-health" class="empty-state">Upload a dataset to inspect quality.</div></section>
+<section class="panel"><h2>Preview</h2><div id="dataset-preview" class="table-wrap"></div></section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/data_workspace.js') }}"></script>{% endblock %}

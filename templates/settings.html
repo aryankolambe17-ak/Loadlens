@@ -1,0 +1,7 @@
+{% extends "workspace_base.html" %}
+{% block title %}Settings — LOADLENS{% endblock %}
+{% block workspace %}
+<header class="workspace-header"><div><h1>Settings</h1><p>Account and workspace preferences.</p></div></header>
+<section class="panel"><h2>Account</h2><p><strong>Name:</strong> {{ session.user_name }}</p><p>Authentication is stored using Werkzeug password hashing. Project records are scoped to your account.</p></section>
+{% endblock %}
+

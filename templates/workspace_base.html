@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block body_class %}workspace-page{% endblock %}
+{% block content %}
+<div class="workspace-shell">
+  <aside class="sidebar">
+    <div class="sidebar-label">Workspace</div>
+    <a href="{{ url_for('dashboard.overview') }}" class="{% if request.endpoint == 'dashboard.overview' %}active{% endif %}"><i data-lucide="layout-dashboard"></i>Overview</a>
+    <a href="{{ url_for('main.industries') }}"><i data-lucide="blocks"></i>Industry explorer</a>
+    <a href="{{ url_for('projects.create') }}"><i data-lucide="square-function"></i>Problem builder</a>
+    <a href="{{ url_for('projects.library') }}"><i data-lucide="folder-kanban"></i>Project library</a>
+    <a href="{{ url_for('industry_ui.household_page') }}"><i data-lucide="house-plug"></i>Household energy</a>
+    <a href="{{ url_for('industry_ui.business_page') }}"><i data-lucide="chart-spline"></i>Business profit</a>
+    <a href="{{ url_for('industry_ui.data_page') }}"><i data-lucide="database"></i>Data workspace</a>
+    <div class="sidebar-label">Analysis</div>
+    <a href="{{ url_for('dashboard.mathematics') }}" class="{% if request.endpoint == 'dashboard.mathematics' %}active{% endif %}"><i data-lucide="flask-conical"></i>Mathematical lab</a>
+    <a href="{{ url_for('dashboard.simulation') }}" class="{% if request.endpoint == 'dashboard.simulation' %}active{% endif %}"><i data-lucide="chart-no-axes-combined"></i>Simulation studio</a>
+    <a href="{{ url_for('dashboard.sensitivity') }}" class="{% if request.endpoint == 'dashboard.sensitivity' %}active{% endif %}"><i data-lucide="activity"></i>Sensitivity analysis</a>
+    <a href="{{ url_for('dashboard.optimisation') }}" class="{% if request.endpoint == 'dashboard.optimisation' %}active{% endif %}"><i data-lucide="goal"></i>Optimisation studio</a>
+    <a href="{{ url_for('dashboard.scenarios') }}" class="{% if request.endpoint == 'dashboard.scenarios' %}active{% endif %}"><i data-lucide="git-compare-arrows"></i>Scenario comparison</a>
+    <a href="{{ url_for('dashboard.forecasting') }}" class="{% if request.endpoint == 'dashboard.forecasting' %}active{% endif %}"><i data-lucide="trending-up"></i>Forecasting</a>
+    <a href="{{ url_for('dashboard.reports') }}" class="{% if request.endpoint == 'dashboard.reports' %}active{% endif %}"><i data-lucide="file-chart-column"></i>Reports & insights</a>
+    <div class="sidebar-label">Account</div>
+    <a href="{{ url_for('dashboard.settings') }}"><i data-lucide="settings"></i>Settings</a>
+  </aside>
+  <section class="workspace-main">{% block workspace %}{% endblock %}</section>
+</div>
+{% endblock %}
+

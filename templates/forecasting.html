@@ -1,0 +1,11 @@
+{% extends "workspace_base.html" %}
+{% block title %}Forecasting — LOADLENS{% endblock %}
+{% block workspace %}
+<header class="workspace-header"><div><h1>Forecasting</h1><p>Evaluate a transparent trend model; this is statistical projection, not artificial intelligence.</p></div></header>
+<section class="panel"><div class="form-row"><div class="form-group"><label for="forecast-values">Historical values (comma separated)</label><input class="form-control" id="forecast-values" value="42,45,48,51,55,58,62"></div><div class="form-group"><label for="forecast-method">Method</label><select class="form-control" id="forecast-method"><option value="linear">Linear trend</option><option value="quadratic">Quadratic trend</option></select></div><div class="form-group"><label for="forecast-horizon">Forecast periods</label><input class="form-control" id="forecast-horizon" type="number" min="1" max="100" value="5"></div></div><button id="run-forecast" class="btn btn-primary" type="button">Generate forecast</button></section>
+<div id="forecast-error" class="panel" hidden></div>
+<section class="panel"><h2>Forecast versus history</h2><div id="forecast-chart" style="height:390px"></div></section>
+<section class="panel"><h2>Metrics and assumptions</h2><div id="forecast-summary" class="empty-state">Run a forecast to see error metrics and intervals.</div></section>
+{% endblock %}
+{% block scripts %}<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script><script src="{{ url_for('static', filename='js/forecasting.js') }}"></script>{% endblock %}
+

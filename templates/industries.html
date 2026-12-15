@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Industry Applications — LOADLENS{% endblock %}
+{% block content %}
+<section class="page-hero"><span class="kicker">Industry explorer</span><h1>Models for the decisions that matter.</h1><p>Start with a tested application or explore a structured template for a future domain. Planned models are clearly identified until their mathematics and validation are complete.</p></section>
+<section class="content-section"><div class="content-grid">
+  <article class="content-card"><span class="badge badge-live">Functional</span><h2>Household resources</h2><p>Electricity consumption, appliance schedules, tariff estimates and constrained energy optimisation.</p><a class="text-link" href="{{ url_for('dashboard.overview') }}">Open workspace →</a></article>
+  <article class="content-card"><span class="badge badge-live">Functional</span><h2>Small business</h2><p>Revenue, variable cost, capacity, demand limits and profit optimisation.</p><a class="text-link" href="{{ url_for('dashboard.overview') }}">Open workspace →</a></article>
+  <article class="content-card"><span class="badge badge-planned">Template</span><h2>Manufacturing</h2><p>Production planning, material utilisation, waste and machine capacity models.</p></article>
+  <article class="content-card"><span class="badge badge-planned">Template</span><h2>Logistics</h2><p>Delivery cost, vehicle utilisation, inventory distribution and scheduling.</p></article>
+  <article class="content-card"><span class="badge badge-planned">Template</span><h2>Agriculture</h2><p>Irrigation, fertiliser use, seasonal scenarios and yield sensitivity.</p></article>
+</div></section>
+{% endblock %}
+

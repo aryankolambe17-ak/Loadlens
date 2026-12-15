@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Contact — LOADLENS{% endblock %}
+{% block content %}
+<section class="page-hero"><span class="kicker">Contact</span><h1>Questions about a model or application?</h1><p>Use this form to capture a project question. Local installations can connect this endpoint to their preferred support service.</p></section>
+<section class="content-section"><div class="auth-card" style="margin:auto"><form method="post"><div class="form-group"><label for="email">Email</label><input class="form-control" id="email" name="email" type="email" required></div><div class="form-group"><label for="message">Message</label><textarea class="form-control" id="message" name="message" rows="6" minlength="10" required></textarea></div><button class="btn btn-primary" type="submit">Prepare message</button></form></div></section>
+{% endblock %}
+

@@ -1,0 +1,29 @@
+{% extends "workspace_base.html" %}
+{% block title %}Mathematical Lab — LOADLENS{% endblock %}
+{% block workspace %}
+<header class="workspace-header"><div><h1>Mathematical Lab</h1><p>Inspect symbolic derivatives and numerical values from a safe expression parser.</p></div></header>
+<section class="panel">
+  <div class="form-row">
+    <div class="form-group"><label for="math-expression">Expression f(x,y)</label><input class="form-control" id="math-expression" value="x**2 + 3*x*y + 2*y**2"></div>
+    <div class="form-group"><label for="math-variables">Variables (comma separated)</label><input class="form-control" id="math-variables" value="x,y"></div>
+  </div>
+  <div class="form-row">
+    <div class="form-group"><label for="math-x">x value</label><input class="form-control" id="math-x" type="number" step="any" value="1"></div>
+    <div class="form-group"><label for="math-y">y value</label><input class="form-control" id="math-y" type="number" step="any" value="2"></div>
+  </div>
+  <button class="btn btn-primary" id="analyse-model" type="button">Analyse model <i data-lucide="activity"></i></button>
+</section>
+<div id="math-error" class="panel" hidden></div>
+<div class="stat-grid">
+  <div class="stat-card"><span>Expression</span><strong id="math-result-expression">—</strong></div>
+  <div class="stat-card"><span>Gradient norm</span><strong id="math-gradient-norm">—</strong></div>
+  <div class="stat-card"><span>Domain</span><strong>Real</strong></div>
+</div>
+<section class="panel"><h2>Symbolic derivatives</h2><div id="math-derivatives" class="empty-state">Enter a model to calculate partial derivatives.</div></section>
+<section class="panel"><h2>Hessian matrix</h2><div id="math-hessian" class="table-wrap"></div></section>
+<section class="panel"><h2>Function surface</h2><div id="math-surface" style="height:430px"></div></section>
+{% endblock %}
+{% block scripts %}
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<script src="{{ url_for('static', filename='js/mathematical_lab.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,6 @@
+{% extends "workspace_base.html" %}
+{% block title %}Edit {{ project.name }} — LOADLENS{% endblock %}
+{% block workspace %}
+<header class="workspace-header"><div><h1>Edit project</h1><p>Update project metadata while preserving the saved model.</p></div></header>
+<section class="panel"><form method="post"><div class="form-row"><div class="form-group"><label for="name">Project name</label><input class="form-control" id="name" name="name" value="{{ project.name }}" required></div><div class="form-group"><label for="industry">Industry</label><input class="form-control" id="industry" name="industry" value="{{ project.industry }}" required></div></div><div class="form-group"><label for="problem_type">Problem type</label><input class="form-control" id="problem_type" name="problem_type" value="{{ project.problem_type }}" required></div><div class="form-group"><label for="description">Problem statement</label><textarea class="form-control" id="description" name="description" rows="6">{{ project.description }}</textarea></div><button class="btn btn-primary" type="submit">Save changes</button></form></section>
+{% endblock %}
