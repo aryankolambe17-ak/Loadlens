@@ -1,8 +1,0 @@
-{% extends "workspace_base.html" %}
-{% block title %}{{ project.name }} — LOADLENS{% endblock %}
-{% block workspace %}
-<header class="workspace-header"><div><h1>{{ project.name }}</h1><p>{{ project.industry }} · {{ project.problem_type }}</p></div><div><a class="btn btn-secondary" href="{{ url_for('projects.edit', project_id=project.id) }}">Edit</a><form style="display:inline" method="post" action="{{ url_for('projects.duplicate', project_id=project.id) }}"><button class="btn btn-secondary" type="submit">Duplicate</button></form><a class="btn btn-secondary" href="{{ url_for('projects.library') }}">Back to library</a></div></header>
-<section class="panel"><h2>Problem statement</h2><p>{{ project.description or "No problem statement has been added yet." }}</p></section>
-<section class="panel"><h2>Project status</h2><p>The project record is saved. Mathematical model editing and calculation history will be connected in the next implementation phase.</p></section>
-{% endblock %}
-

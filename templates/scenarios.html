@@ -1,9 +1,0 @@
-{% extends "workspace_base.html" %}
-{% block title %}Scenario Comparison — LOADLENS{% endblock %}
-{% block workspace %}
-<header class="workspace-header"><div><h1>Scenario comparison</h1><p>Save named scenarios to a project and compare their inputs and outputs.</p></div></header>
-<section class="panel"><div class="form-row"><div class="form-group"><label for="scenario-project">Project</label><select class="form-control" id="scenario-project">{% for project in projects %}<option value="{{ project.id }}">{{ project.name }}</option>{% else %}<option value="">Create a project first</option>{% endfor %}</select></div><div class="form-group"><label for="scenario-name">Scenario name</label><input class="form-control" id="scenario-name" value="Baseline"></div></div><div class="form-group"><label for="scenario-inputs">Inputs (JSON)</label><textarea class="form-control" id="scenario-inputs" rows="4">{"x": 1, "y": 2}</textarea></div><div class="form-group"><label for="scenario-outputs">Outputs (JSON)</label><textarea class="form-control" id="scenario-outputs" rows="4">{"objective": 5}</textarea></div><button id="save-scenario" class="btn btn-primary" type="button">Save scenario</button></section>
-<div id="scenario-error" class="panel" hidden></div>
-<section class="panel"><h2>Saved scenarios</h2><div id="scenario-list" class="empty-state">Select a project to load scenarios.</div></section>
-{% endblock %}
-{% block scripts %}<script src="{{ url_for('static', filename='js/scenarios.js') }}"></script>{% endblock %}

@@ -1,9 +1,0 @@
-{% extends "workspace_base.html" %}
-{% block title %}Reports — LOADLENS{% endblock %}
-{% block workspace %}
-<header class="workspace-header"><div><h1>Reports & insights</h1><p>Generate an evidence-oriented PDF or export tabular analysis.</p></div></header>
-<section class="panel"><div class="form-group"><label for="report-project">Project</label><select class="form-control" id="report-project">{% for project in projects %}<option value="{{ project.id }}">{{ project.name }}</option>{% else %}<option value="">Create a project first</option>{% endfor %}</select></div><div class="form-group"><label for="report-analysis">Analysis summary (JSON)</label><textarea class="form-control" id="report-analysis" rows="5">{"objective_value": 0, "status": "Converged", "limitations": "Local result"}</textarea></div><div class="form-row"><button id="generate-report" class="btn btn-primary" type="button">Download PDF</button><button id="export-csv" class="btn btn-secondary" type="button">Export CSV</button><button id="export-xlsx" class="btn btn-secondary" type="button">Export XLSX</button></div></section>
-<div id="report-error" class="panel" hidden></div>
-<section class="panel"><h2>Report contents</h2><p>Every PDF includes project details, problem statement, model metadata, analysis summary, limitations and a clear statement about local versus global results.</p></section>
-{% endblock %}
-{% block scripts %}<script src="{{ url_for('static', filename='js/reports.js') }}"></script>{% endblock %}
