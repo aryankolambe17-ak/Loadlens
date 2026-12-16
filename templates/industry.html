@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} — LOADLENS{% endblock %}
+{% block page_title %}{{ title }}{% endblock %}
+{% block content %}
+<section class="workspace-page" data-industry="{{ industry }}">
+  <div class="workspace-heading">
+    <div><p class="eyebrow">Industry module</p><h1>{{ title }}</h1></div>
+  </div>
+  <div id="industry-content" class="industry-layout"></div>
+</section>
+{% endblock %}

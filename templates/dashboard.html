@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — LOADLENS{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+{% block content %}
+<section class="welcome-row">
+  <div>
+    <p class="eyebrow">Decision workspace</p>
+    <h1>Good <span id="day-period">day</span></h1>
+    <p class="muted">Turn complex variables into reproducible decisions.</p>
+  </div>
+  <button class="primary-button" onclick="location.href='/problem-builder'"><i data-lucide="plus"></i> Create project</button>
+</section>
+<section class="metric-grid">
+  <article class="metric-card"><div class="metric-icon teal"><i data-lucide="folder"></i></div><div><p>Saved projects</p><strong id="metric-projects">—</strong><span>Database records</span></div></article>
+  <article class="metric-card"><div class="metric-icon blue"><i data-lucide="calculator"></i></div><div><p>Completed analyses</p><strong id="metric-calculations">—</strong><span>Calculation history</span></div></article>
+  <article class="metric-card"><div class="metric-icon amber"><i data-lucide="target"></i></div><div><p>Active optimisations</p><strong id="metric-optimizations">—</strong><span>Saved objectives</span></div></article>
+  <article class="metric-card"><div class="metric-icon violet"><i data-lucide="database"></i></div><div><p>Industry modules</p><strong>5</strong><span>Operational domains</span></div></article>
+</section>
+<section class="dashboard-grid">
+  <article class="panel span-8">
+    <div class="panel-header"><div><p class="eyebrow">Portfolio</p><h2>Industry distribution</h2></div><a href="/industry-explorer">Explore <i data-lucide="arrow-right"></i></a></div>
+    <div id="industry-chart" class="chart chart-medium"><div class="empty-state"><i data-lucide="pie-chart"></i><p>No project distribution yet</p></div></div>
+  </article>
+  <article class="panel span-4">
+    <div class="panel-header"><div><p class="eyebrow">Shortcuts</p><h2>Quick start</h2></div></div>
+    <div class="quick-list">
+      <a href="/problem-builder"><span class="quick-icon teal"><i data-lucide="plus"></i></span><div><strong>New project</strong><small>Build a guided model</small></div><i data-lucide="chevron-right"></i></a>
+      <a href="/derivatives"><span class="quick-icon blue"><i data-lucide="sigma"></i></span><div><strong>Derivatives</strong><small>Symbolic calculation</small></div><i data-lucide="chevron-right"></i></a>
+      <a href="/simulation"><span class="quick-icon amber"><i data-lucide="activity"></i></span><div><strong>Simulation</strong><small>Compare conditions</small></div><i data-lucide="chevron-right"></i></a>
+      <a href="/industry-explorer"><span class="quick-icon violet"><i data-lucide="blocks"></i></span><div><strong>Industries</strong><small>Open a domain</small></div><i data-lucide="chevron-right"></i></a>
+    </div>
+  </article>
+  <article class="panel span-7">
+    <div class="panel-header"><div><p class="eyebrow">Library</p><h2>Recent projects</h2></div><a href="/projects">View all <i data-lucide="arrow-right"></i></a></div>
+    <div id="recent-projects" class="table-list"><div class="empty-row">No saved projects</div></div>
+  </article>
+  <article class="panel span-5">
+    <div class="panel-header"><div><p class="eyebrow">Activity</p><h2>Recent calculations</h2></div></div>
+    <div id="recent-calculations" class="activity-list"><div class="empty-row">No calculation history</div></div>
+  </article>
+  <article class="panel span-12">
+    <div class="panel-header"><div><p class="eyebrow">Industry coverage</p><h2>Recommended workspaces</h2></div></div>
+    <div class="industry-strip">
+      <a href="/industry/household"><i data-lucide="house"></i><span>Household</span></a>
+      <a href="/industry/business"><i data-lucide="store"></i><span>Small business</span></a>
+      <a href="/industry/manufacturing"><i data-lucide="factory"></i><span>Manufacturing</span></a>
+      <a href="/industry/logistics"><i data-lucide="truck"></i><span>Logistics</span></a>
+      <a href="/industry/agriculture"><i data-lucide="wheat"></i><span>Agriculture</span></a>
+    </div>
+  </article>
+</section>
+{% endblock %}

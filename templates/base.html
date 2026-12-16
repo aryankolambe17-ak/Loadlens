@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}LOADLENS{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="/dashboard" aria-label="LOADLENS dashboard">
+      <span class="brand-mark"><i data-lucide="scan-line"></i></span>
+      <span class="brand-name">LOAD<span>LENS</span></span>
+    </a>
+    <nav class="nav-scroll" aria-label="Primary navigation">
+      <div class="nav-group">
+        <div class="nav-label">Overview</div>
+        <a href="/dashboard" data-nav="dashboard"><i data-lucide="layout-dashboard"></i><span>Dashboard</span></a>
+        <a href="/industry-explorer" data-nav="industry-explorer"><i data-lucide="blocks"></i><span>Industry Explorer</span></a>
+        <a href="/projects" data-nav="projects"><i data-lucide="folder-kanban"></i><span>My Projects</span></a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-label">Mathematical engine</div>
+        <a href="/derivatives" data-nav="derivatives"><i data-lucide="sigma"></i><span>Derivatives Calculator</span></a>
+        <a href="/mathematical-lab" data-nav="mathematical-lab"><i data-lucide="flask-conical"></i><span>Mathematical Lab</span></a>
+        <a href="/gradient-hessian" data-nav="gradient-hessian"><i data-lucide="grid-3x3"></i><span>Gradient &amp; Hessian</span></a>
+        <a href="/jacobian" data-nav="jacobian"><i data-lucide="matrix"></i><span>Jacobian Analysis</span></a>
+        <a href="/critical-points" data-nav="critical-points"><i data-lucide="chart-no-axes-combined"></i><span>Critical Point Analysis</span></a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-label">Analysis studio</div>
+        <a href="/problem-builder" data-nav="problem-builder"><i data-lucide="notebook-tabs"></i><span>Problem Builder</span></a>
+        <a href="/data-workspace" data-nav="data-workspace"><i data-lucide="database"></i><span>Data Workspace</span></a>
+        <a href="/simulation" data-nav="simulation"><i data-lucide="activity"></i><span>Simulation Studio</span></a>
+        <a href="/optimisation" data-nav="optimisation"><i data-lucide="target"></i><span>Optimisation Studio</span></a>
+        <a href="/sensitivity" data-nav="sensitivity"><i data-lucide="sliders-horizontal"></i><span>Sensitivity &amp; Risk</span></a>
+        <a href="/scenarios" data-nav="scenarios"><i data-lucide="git-compare-arrows"></i><span>Scenario Comparison</span></a>
+        <a href="/forecasting" data-nav="forecasting"><i data-lucide="chart-spline"></i><span>Forecasting Studio</span></a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-label">Output</div>
+        <a href="/reports" data-nav="reports"><i data-lucide="file-text"></i><span>Reports &amp; Insights</span></a>
+        <a href="/documentation" data-nav="documentation"><i data-lucide="book-open"></i><span>Documentation</span></a>
+        <a href="/settings" data-nav="settings"><i data-lucide="settings"></i><span>Settings</span></a>
+      </div>
+    </nav>
+  </aside>
+  <div class="app-shell">
+    <header class="topbar">
+      <button class="icon-button" id="menu-button" aria-label="Toggle navigation"><i data-lucide="panel-left"></i></button>
+      <div class="breadcrumb"><span>Workspace</span><i data-lucide="chevron-right"></i><strong id="page-title">{% block page_title %}Dashboard{% endblock %}</strong></div>
+      <div class="top-actions">
+        <button class="icon-button" id="theme-button" aria-label="Interface options"><i data-lucide="circle-dot"></i></button>
+        <div class="status-pill"><span></span>{% if public_demo_mode %}Public demo · saving disabled{% else %}Local engine{% endif %}</div>
+        <button class="avatar" aria-label="User menu">LL</button>
+      </div>
+    </header>
+    <main class="main-content">
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
